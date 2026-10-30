@@ -45,7 +45,7 @@ test("/kaufland-otopeni is a real shop page: bookable, callable, local title", a
 
   const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
   const salon = blocks.map((b) => JSON.parse(b)).find((o) => o["@type"] === "HairSalon");
-  expect(salon.address.streetAddress).toBe("Strada 23 August 216-230");
+  expect(salon.address.streetAddress).toBe("Strada 23 August, nr. 183");
   expect(salon.image).toBe("https://frizerescu.ro/images/locations/kaufland-otopeni.jpg");
   expect(salon.openingHoursSpecification.length).toBeGreaterThan(0);
   expect(salon.telephone).toBe("+40728888128");

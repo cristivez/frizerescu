@@ -97,9 +97,9 @@ export const locations: Location[] = [
       en: "Barbershop in Otopeni, inside Kaufland on Strada 23 August, next to Lidl. Haircut, beard, wash and massage, open 7 days a week. Book online on MERO.",
     },
     address: {
-      // Kaufland's own opening announcement, October 2026. MERO still says
-      // nr. 183, which no other source supports.
-      street: "Strada 23 August 216-230",
+      // As on MERO, per the owner, 2026-10-30. Kaufland's own announcement
+      // says nr. 216-230.
+      street: "Strada 23 August, nr. 183",
       locality: "Otopeni",
       region: "Ilfov",
       postalCode: "075100",

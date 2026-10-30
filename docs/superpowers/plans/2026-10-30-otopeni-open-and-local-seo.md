@@ -13,3 +13,8 @@
 - [x] **Step 5: Update tests:** four shops, Otopeni booking link, schema, sitemap, no rating without reviews.
 - [x] **Step 6: Verify:** typecheck, unit, e2e, then look at the homepage and both language versions of the Otopeni page in the browser.
 - [ ] **Step 7: Owner actions, reported at the end:** phone number, exact address, Friday hours, Google Business Profile, Search Console indexing request, deploy.
+
+## Discovered work (2026-10-30 review of this branch)
+
+- [ ] **(FOUNDER) Otopeni facts to confirm:** Friday hours (site says 09:00-20:00, MERO's weekly schedule says 07:00-21:30), and whether walk-ins, Kaufland parking and card/cash apply at this shop as they do at the others. The address now follows MERO (nr. 183) on the owner's word; Kaufland's announcement says nr. 216-230.
+- [ ] **Otopeni share preview:** links shared on WhatsApp/Facebook show the generic image. Needs a 1200x630 landscape crop of the shop photo wired into the page's Open Graph data.

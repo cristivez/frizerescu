@@ -650,3 +650,5 @@ gh pr create --base main --head redesign --title "feat: coming-soon Kaufland Oto
 - [ ] **Execute [2026-10-30-otopeni-open-and-local-seo.md](2026-10-30-otopeni-open-and-local-seo.md)** -- queued by harness-plan-activate.
   It was written while this list still had open steps, so it joined the
   queue rather than repointing ACTIVE.md away from unfinished work.
+
+- [ ] **Otopeni follow-ups: confirm Friday hours and shop policies (FOUNDER), add a share-preview photo.** Details in [2026-10-30-otopeni-open-and-local-seo.md](2026-10-30-otopeni-open-and-local-seo.md).
