@@ -81,8 +81,8 @@ export const faq: FaqItem[] = [
       en: "Are you open on weekends?",
     },
     answer: {
-      ro: "Da. Toate locațiile sunt deschise sâmbăta, iar cele din Kaufland (Pipera și Pantelimon, lângă Mega Mall) sunt deschise și duminica. Programul exact al fiecărei locații este pe pagina ei.",
-      en: "Yes. All locations are open on Saturdays, and the Kaufland shops (Pipera and Pantelimon, next to Mega Mall) are open on Sundays too. Each location's exact hours are on its page.",
+      ro: "Da. Toate locațiile sunt deschise sâmbăta, iar cele din Kaufland (Otopeni, Pipera și Pantelimon, lângă Mega Mall) sunt deschise și duminica. Programul exact al fiecărei locații este pe pagina ei.",
+      en: "Yes. All locations are open on Saturdays, and the Kaufland shops (Otopeni, Pipera and Pantelimon, next to Mega Mall) are open on Sundays too. Each location's exact hours are on its page.",
     },
   },
   {
@@ -92,8 +92,8 @@ export const faq: FaqItem[] = [
       en: "Where can I find you?",
     },
     answer: {
-      ro: "Ne găsești pe Bulevardul Pipera și în Kaufland Pipera (ambele în Voluntari), și în Kaufland Pantelimon, lângă Mega Mall, în București.",
-      en: "You'll find us on Bulevardul Pipera and inside Kaufland Pipera (both in Voluntari), and in Kaufland Pantelimon, next to Mega Mall, in Bucharest.",
+      ro: "Ne găsești pe Bulevardul Pipera și în Kaufland Pipera (ambele în Voluntari), în Kaufland Otopeni, pe Strada 23 August, și în Kaufland Pantelimon, lângă Mega Mall, în București.",
+      en: "You'll find us on Bulevardul Pipera and inside Kaufland Pipera (both in Voluntari), in Kaufland Otopeni on Strada 23 August, and in Kaufland Pantelimon, next to Mega Mall, in Bucharest.",
     },
   },
   {
@@ -103,8 +103,8 @@ export const faq: FaqItem[] = [
       en: "Is there parking?",
     },
     answer: {
-      ro: "Da. La locațiile din Kaufland (Pipera și Pantelimon, lângă Mega Mall) ai parcarea magazinului, iar la Bulevardul Pipera găsești parcare lângă biserică.",
-      en: "Yes. At the Kaufland locations (Pipera and Pantelimon, next to Mega Mall) you have the store's car park, and at Bulevardul Pipera there's parking by the church.",
+      ro: "Da. La locațiile din Kaufland (Otopeni, Pipera și Pantelimon, lângă Mega Mall) ai parcarea magazinului, iar la Bulevardul Pipera găsești parcare lângă biserică.",
+      en: "Yes. At the Kaufland locations (Otopeni, Pipera and Pantelimon, next to Mega Mall) you have the store's car park, and at Bulevardul Pipera there's parking by the church.",
     },
   },
   {

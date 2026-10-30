@@ -1,8 +1,8 @@
 import { test, expect } from "@playwright/test";
 
-test("sitemap enumerates both locales for all four routes with x-default", async ({ request }) => {
+test("sitemap enumerates both locales for all five routes with x-default", async ({ request }) => {
   const xml = await (await request.get("/sitemap.xml")).text();
-  for (const path of ["", "/pipera", "/kaufland-pipera", "/kaufland-mega-mall"]) {
+  for (const path of ["", "/pipera", "/kaufland-pipera", "/kaufland-mega-mall", "/kaufland-otopeni"]) {
     expect(xml).toContain(`https://frizerescu.ro${path || "/"}`);
     expect(xml).toContain(`https://frizerescu.ro/en${path}`);
   }

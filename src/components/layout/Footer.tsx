@@ -62,7 +62,7 @@ export function Footer({ locale }: { locale: "ro" | "en" }) {
     // pages without the BookingBar (env() is 0 outside iOS).
     <footer className="border-t border-line bg-bg pb-[calc(4rem+env(safe-area-inset-bottom))] md:pb-[env(safe-area-inset-bottom)]">
       <Container className="py-compact">
-        <div className="grid gap-10 md:grid-cols-3">
+        <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           {locations.map((l) => (
             <div key={l.slug}>
               <h2 className="text-h3 font-semibold text-ink">

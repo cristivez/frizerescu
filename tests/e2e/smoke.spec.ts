@@ -16,5 +16,5 @@ test("en homepage is served at /en", async ({ page }) => {
   await page.goto("/en");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.getByRole("heading", { level: 1 })).toContainText("barbershop in Bucharest");
-  await expect(page.getByText("Three locations across Bucharest")).toBeVisible();
+  await expect(page.getByText("Four locations across Bucharest")).toBeVisible();
 });

@@ -1,4 +1,8 @@
-export type LocationSlug = "pipera" | "kaufland-pipera" | "kaufland-mega-mall";
+export type LocationSlug =
+  | "pipera"
+  | "kaufland-pipera"
+  | "kaufland-mega-mall"
+  | "kaufland-otopeni";
 
 export type Weekday =
   | "Monday" | "Tuesday" | "Wednesday" | "Thursday"
@@ -23,10 +27,18 @@ export interface Location {
   /**
    * ISO date the count was last checked against MERO/Google, or null if never.
    * Unverified counts are excluded from the stat band total — we would rather
-   * understate the number than publish one we cannot stand behind.
+   * understate the number than publish one we cannot stand behind. While null,
+   * the shop also shows no stars at all.
    */
   reviewsVerifiedOn: string | null;
   phone: string;
+  /**
+   * Optional search-result title and description, for a shop whose name alone
+   * does not lead with what people search ("Frizerie Otopeni"). Otherwise the
+   * generic `meta.location` copy is used.
+   */
+  seoTitle?: { ro: string; en: string };
+  seoDescription?: { ro: string; en: string };
   address: {
     street: string;
     locality: string;
@@ -49,9 +61,10 @@ export interface Location {
   /**
    * The shop's Google Business Profile / Maps listing (owner-provided). Fed into
    * the HairSalon JSON-LD `sameAs` so Google and AI engines tie the website to
-   * the verified Google listing — a strong local-entity signal.
+   * the verified Google listing — a strong local-entity signal. null until the
+   * shop has its own listing: never point this at another business's listing.
    */
-  googleUrl: string;
+  googleUrl: string | null;
   /**
    * Path under /public to a real photo of this shop (interior or storefront),
    * or null. When null, the location hero shows the razor-mark empty state.
@@ -66,9 +79,56 @@ const WEEK: Weekday[] = [
 
 export const locations: Location[] = [
   {
+    slug: "kaufland-otopeni",
+    name: "Frizerescu Kaufland Otopeni",
+    isNew: true,
+    // MERO shows no average yet ("nu sunt suficiente evaluări", one review on
+    // 2026-10-30). Set real numbers and reviewsVerifiedOn once it does.
+    rating: 0,
+    reviewCount: 0,
+    reviewsVerifiedOn: null,
+    phone: "+40728888128",
+    seoTitle: {
+      ro: "Frizerie Otopeni — Frizerescu Kaufland Otopeni",
+      en: "Barbershop Otopeni — Frizerescu Kaufland Otopeni",
+    },
+    seoDescription: {
+      ro: "Frizerie și barber shop în Otopeni, în Kaufland de pe Strada 23 August, lângă Lidl. Tuns, barbă, spălat și frecție, deschis 7 zile din 7. Programare pe MERO.",
+      en: "Barbershop in Otopeni, inside Kaufland on Strada 23 August, next to Lidl. Haircut, beard, wash and massage, open 7 days a week. Book online on MERO.",
+    },
+    address: {
+      // As on MERO, per the owner, 2026-10-30. Kaufland's own announcement
+      // says nr. 216-230.
+      street: "Strada 23 August, nr. 183",
+      locality: "Otopeni",
+      region: "Ilfov",
+      postalCode: "075100",
+    },
+    landmark: {
+      ro: "În interiorul Kaufland Otopeni, lângă Lidl",
+      en: "Inside Kaufland Otopeni, next to Lidl",
+    },
+    intro: {
+      ro: "Frizerescu Kaufland Otopeni este frizeria și barber shop-ul din interiorul noului Kaufland de pe Strada 23 August din Otopeni, județul Ilfov, lângă Lidl. Dacă locuiești în Otopeni sau treci prin zonă, poți lega un tuns sau un aranjat de barbă de drumul la cumpărături: parchezi la Kaufland și intri direct la noi. Suntem deschiși șapte zile din șapte, inclusiv duminica. Vino fără programare sau rezervă-ți ora online pe MERO. Facem tuns, barbă, spălat și frecție, iar pentru cei mici avem un scaun în formă de mașinuță. Plata se face cu cardul sau cash.",
+      en: "Frizerescu Kaufland Otopeni is the barbershop inside the new Kaufland on Strada 23 August in Otopeni, Ilfov county, next to Lidl. If you live in Otopeni or are passing through, pair a haircut or a beard trim with the shopping: park at Kaufland and walk straight in. We're open seven days a week, Sundays included. Walk in, or book your slot online on MERO. We do haircuts, beards, washes and massages, and the little ones get a car-shaped chair. Pay by card or cash.",
+    },
+    // MERO's pin, about 120 m from the Lidl next door (OpenStreetMap).
+    geo: { lat: 44.55405, lng: 26.09975 },
+    hours: [
+      // MERO also lists Friday 07:00–21:30, which looks like an opening-day
+      // value. Deliberately the shorter hours until the owner confirms.
+      { days: [...WEEK, "Saturday"], opens: "09:00", closes: "20:00" },
+      { days: ["Sunday"], opens: "09:00", closes: "18:00" },
+    ],
+    meroUrl: "https://mero.ro/p/frizerescu-kaufland-otopeni",
+    mapsUrl: "https://www.google.com/maps/search/?api=1&query=44.55405,26.09975",
+    googleUrl: null,
+    image: "/images/locations/kaufland-otopeni.jpg",
+  },
+  {
     slug: "kaufland-mega-mall",
     name: "Frizerescu Kaufland Mega Mall",
-    isNew: true,
+    isNew: false,
     rating: 5.0,
     reviewCount: 44,
     // Verified against MERO by the owner on 2026-07-11 (5.00 from 44 reviews).
@@ -85,8 +145,8 @@ export const locations: Location[] = [
       en: "Kaufland Pantelimon, next to Mega Mall",
     },
     intro: {
-      ro: "Cea mai nouă locație Frizerescu este în Kaufland Pantelimon, lângă Mega Mall, pe Șoseaua Pantelimon din București. Dacă ești în zona Pantelimon sau vii la mall, poți combina cumpărăturile cu un tuns sau un aranjat de barbă — ai parcarea Kaufland chiar la intrare. Suntem deschiși șapte zile din șapte, inclusiv duminica. Poți trece fără programare sau îți rezervi ora online pe MERO. Facem servicii clasice de bărbier — tuns, barbă, spălat și frecție — tundem și copiii, iar plata se face cu cardul sau cash.",
-      en: "Our newest location is in Kaufland Pantelimon, next to Mega Mall, on Șoseaua Pantelimon in Bucharest. If you're around Pantelimon or heading to the mall, pair the shopping with a haircut or a beard trim — the Kaufland car park is right at the door. We're open seven days a week, Sundays included. Walk in any time, or book your slot online on MERO. We offer classic barbering — haircut, beard, wash and massage — cut kids' hair too, and take card or cash.",
+      ro: "Frizerescu Kaufland Mega Mall este în Kaufland Pantelimon, lângă Mega Mall, pe Șoseaua Pantelimon din București. Dacă ești în zona Pantelimon sau vii la mall, poți combina cumpărăturile cu un tuns sau un aranjat de barbă — ai parcarea Kaufland chiar la intrare. Suntem deschiși șapte zile din șapte, inclusiv duminica. Poți trece fără programare sau îți rezervi ora online pe MERO. Facem servicii clasice de bărbier — tuns, barbă, spălat și frecție — tundem și copiii, iar plata se face cu cardul sau cash.",
+      en: "Frizerescu Kaufland Mega Mall is in Kaufland Pantelimon, next to Mega Mall, on Șoseaua Pantelimon in Bucharest. If you're around Pantelimon or heading to the mall, pair the shopping with a haircut or a beard trim — the Kaufland car park is right at the door. We're open seven days a week, Sundays included. Walk in any time, or book your slot online on MERO. We offer classic barbering — haircut, beard, wash and massage — cut kids' hair too, and take card or cash.",
     },
     geo: { lat: 44.442743, lng: 26.153322 },
     hours: [

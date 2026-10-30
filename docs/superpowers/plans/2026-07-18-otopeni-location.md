@@ -646,3 +646,9 @@ gh pr create --base main --head redesign --title "feat: coming-soon Kaufland Oto
 - [x] **Fix the 15 `/code-review max` findings on b4b4d9e:** (done 2026-10-24: 27/27 smoke, 156 unit, 43 e2e, dry-run green) follow-up commit on the same branch; steps in 2026-10-24-cf-404-review-fixes.md.
 - [ ] **Real pages still cost ~24 ms CPU (owner report, 2026-10-24):** all are SSG and served from the build cache, so the cost is OpenNext's own work (middleware, routing, cache read) plus cold starts. Candidate: have the Worker serve the prerendered page HTML directly, as it now does for the 404. Report only so far; owner to decide.
 - [x] **www serves the apex page from Workers Cache instead of 301ing:** (fixed 2026-10-24 with a zone Single Redirect rule, ruleset 72c369477fdf47ecb3ccee06a720c365; verified: www 301s with path + query even while the apex copy is a cache HIT. See 2026-10-24-www-redirect-rule.md.) found 2026-10-24 after deploy. `https://www.frizerescu.ro/pipera` (no query) returns 200 with `cf-cache-status: HIT`, while an uncached www URL correctly 301s to the apex. The Workers Cache key appears to ignore the hostname. Pre-existing since Workers Cache was enabled (4e816d3), not caused by the 404 change. Canonical tags point to the apex, so the SEO impact is limited, but www should redirect.
+
+- [ ] **Execute [2026-10-30-otopeni-open-and-local-seo.md](2026-10-30-otopeni-open-and-local-seo.md)** -- queued by harness-plan-activate.
+  It was written while this list still had open steps, so it joined the
+  queue rather than repointing ACTIVE.md away from unfinished work.
+
+- [ ] **Otopeni follow-ups: confirm Friday hours and shop policies (FOUNDER), add a share-preview photo.** Details in [2026-10-30-otopeni-open-and-local-seo.md](2026-10-30-otopeni-open-and-local-seo.md).

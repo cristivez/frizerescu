@@ -50,7 +50,7 @@ export function hairSalonSchema(loc: Location, locale: Locale) {
     url: localizedUrl(locale, `/${loc.slug}`),
     // Shared socials + THIS shop's own Google listing — ties the page to the
     // verified Google Business Profile (a strong local-entity signal).
-    sameAs: [...SAME_AS, loc.googleUrl],
+    sameAs: loc.googleUrl ? [...SAME_AS, loc.googleUrl] : SAME_AS,
     // Links the entity to its Google Maps presence — the association that
     // actually drives local-pack ranking.
     hasMap: loc.mapsUrl,
@@ -77,7 +77,8 @@ export function hairSalonSchema(loc: Location, locale: Locale) {
       closes: h.closes,
     })),
     priceRange: "$$",
-    image: `${SITE_URL}/images/og-image.jpg`,
+    // The shop's own photo, so Google can tie the picture to this location.
+    image: `${SITE_URL}${loc.image ?? "/images/og-image.jpg"}`,
     // Owner policy: a location whose review count was never verified against
     // MERO publishes NO machine-readable rating — same stance as the stat
     // band, which excludes unverified counts from its totals. Restores itself
