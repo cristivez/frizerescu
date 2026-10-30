@@ -12,7 +12,8 @@
 - [x] **Step 4: Layout for four shops:** homepage cards, footer and "other locations" grids.
 - [x] **Step 5: Update tests:** four shops, Otopeni booking link, schema, sitemap, no rating without reviews.
 - [x] **Step 6: Verify:** typecheck, unit, e2e, then look at the homepage and both language versions of the Otopeni page in the browser.
-- [ ] **Step 7: Owner actions, reported at the end:** phone number, exact address, Friday hours, Google Business Profile, Search Console indexing request, deploy.
+- [x] **Step 7: Release:** deployed 2026-10-30 as Worker version b8fc8cbb, with the owner's phone number and the MERO address. Live audit of all 10 pages: no problems.
+- [ ] **(FOUNDER) Google Business Profile and indexing:** create the profile with docs/google-business-otopeni-prompt.md, request indexing of /kaufland-otopeni in Search Console, then give the listing's links to the developer so `googleUrl` and `mapsUrl` can be set in locations.ts.
 
 ## Discovered work (2026-10-30 review of this branch)
 
