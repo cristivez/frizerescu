@@ -7,7 +7,7 @@ export default function manifest(): MetadataRoute.Manifest {
   return {
     name: "Frizerescu Barber Shop",
     short_name: "Frizerescu",
-    description: "Frizerie și barber shop în București și Voluntari.",
+    description: "Frizerie și barber shop în București, Voluntari și Otopeni.",
     start_url: "/",
     display: "browser",
     background_color: "#0b0b0c",

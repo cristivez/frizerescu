@@ -93,7 +93,7 @@ export const locations: Location[] = [
       en: "Barbershop Otopeni — Frizerescu Kaufland Otopeni",
     },
     seoDescription: {
-      ro: "Frizerie în Otopeni, în Kaufland de pe Strada 23 August, lângă Lidl. Tuns, barbă, spălat și frecție, deschis 7 zile din 7. Programare online pe MERO.",
+      ro: "Frizerie și barber shop în Otopeni, în Kaufland de pe Strada 23 August, lângă Lidl. Tuns, barbă, spălat și frecție, deschis 7 zile din 7. Programare pe MERO.",
       en: "Barbershop in Otopeni, inside Kaufland on Strada 23 August, next to Lidl. Haircut, beard, wash and massage, open 7 days a week. Book online on MERO.",
     },
     address: {
@@ -109,7 +109,7 @@ export const locations: Location[] = [
       en: "Inside Kaufland Otopeni, next to Lidl",
     },
     intro: {
-      ro: "Frizerescu Kaufland Otopeni este frizeria din interiorul noului Kaufland de pe Strada 23 August din Otopeni, județul Ilfov, lângă Lidl. Dacă locuiești în Otopeni sau treci prin zonă, poți lega un tuns sau un aranjat de barbă de drumul la cumpărături: parchezi la Kaufland și intri direct la noi. Suntem deschiși șapte zile din șapte, inclusiv duminica. Vino fără programare sau rezervă-ți ora online pe MERO. Facem tuns, barbă, spălat și frecție, iar pentru cei mici avem un scaun în formă de mașinuță. Plata se face cu cardul sau cash.",
+      ro: "Frizerescu Kaufland Otopeni este frizeria și barber shop-ul din interiorul noului Kaufland de pe Strada 23 August din Otopeni, județul Ilfov, lângă Lidl. Dacă locuiești în Otopeni sau treci prin zonă, poți lega un tuns sau un aranjat de barbă de drumul la cumpărături: parchezi la Kaufland și intri direct la noi. Suntem deschiși șapte zile din șapte, inclusiv duminica. Vino fără programare sau rezervă-ți ora online pe MERO. Facem tuns, barbă, spălat și frecție, iar pentru cei mici avem un scaun în formă de mașinuță. Plata se face cu cardul sau cash.",
       en: "Frizerescu Kaufland Otopeni is the barbershop inside the new Kaufland on Strada 23 August in Otopeni, Ilfov county, next to Lidl. If you live in Otopeni or are passing through, pair a haircut or a beard trim with the shopping: park at Kaufland and walk straight in. We're open seven days a week, Sundays included. Walk in, or book your slot online on MERO. We do haircuts, beards, washes and massages, and the little ones get a car-shaped chair. Pay by card or cash.",
     },
     // MERO's pin, about 120 m from the Lidl next door (OpenStreetMap).
