@@ -10,9 +10,9 @@
   },
   "hero": {
     "tagline": "Barber Shop",
-    "description": "Haircuts, beard work and grooming, with real attention to detail. Three locations across Bucharest and Voluntari, quick online booking.",
+    "description": "Haircuts, beard work and grooming, with real attention to detail. Four locations across Bucharest, Voluntari and Otopeni, quick online booking.",
     "book": "Book now",
-    "h1": "Frizerescu Barber Shop — barbershop in Bucharest and Voluntari"
+    "h1": "Frizerescu Barber Shop — barbershop in Bucharest, Voluntari and Otopeni"
   },
   "stats": {
     "reviews": "Verified reviews",
@@ -74,24 +74,14 @@
     "description": "The page you are looking for does not exist. One of our locations might help:",
     "home": "Back home"
   },
-  "upcoming": {
-    "badge": "Coming soon",
-    "follow": "Follow us",
-    "directions": "See location",
-    "imageAlt": "Illustrative image — construction site"
-  },
   "meta": {
     "home": {
-      "title": "Frizerescu — Barbershop in Pipera, Voluntari & Bucharest",
-      "description": "Frizerescu Barber Shop — barbershop in Kaufland Pantelimon (next to Mega Mall), Kaufland Pipera and Bvd Pipera, Voluntari. Haircut & beard, book on MERO."
+      "title": "Frizerescu — Barbershop Pipera, Voluntari, Otopeni, Bucharest",
+      "description": "Frizerescu — barbershop in Kaufland Otopeni, Kaufland Pantelimon (next to Mega Mall), Kaufland Pipera and Bvd Pipera, Voluntari. Book online on MERO."
     },
     "location": {
       "title": "{name} — Barber Shop · Online booking",
       "description": "{name} — {landmark}. Haircuts, beard work and grooming. Quick online booking via MERO."
-    },
-    "otopeni": {
-      "title": "Barbershop Otopeni — Frizerescu Kaufland Otopeni",
-      "description": "Frizerescu is opening a barbershop in the new Kaufland Otopeni, on Strada 23 August, next to Lidl. Opening Autumn 2026 — haircut, beard, wash. Follow us for updates."
     }
   }
 }

@@ -24,7 +24,7 @@ import { BookingBar } from "@/components/layout/BookingBar";
 // `false`, the Worker 404s even VALID prerendered slugs on a runtime cache MISS
 // (it can't re-validate generateStaticParams at the edge), which took down every
 // location page on the first Cloudflare deploy. generateStaticParams still
-// prerenders the three real shops at build; an unknown slug is caught at runtime
+// prerenders the real shops at build; an unknown slug is caught at runtime
 // by the `if (!shop) notFound()` guard below, so a typo still 404s cleanly.
 export const dynamicParams = true;
 
@@ -42,8 +42,10 @@ export async function generateMetadata({
   if (!shop) return {};
   const t = await getTranslations({ locale, namespace: "meta.location" });
 
-  const title = t("title", { name: shop.name });
-  const description = t("description", { name: shop.name, landmark: shop.landmark[locale] });
+  const title = shop.seoTitle?.[locale] ?? t("title", { name: shop.name });
+  const description =
+    shop.seoDescription?.[locale] ??
+    t("description", { name: shop.name, landmark: shop.landmark[locale] });
 
   return {
     title,
@@ -118,19 +120,21 @@ export default async function LocationPage({
               <RazorWipe>
                 <h1 className="font-display text-h1 tracking-[-0.015em] text-ink">{shop.name}</h1>
               </RazorWipe>
-              <div className="mt-6">
-                {/* The rating links to MERO, where the full reviews live. */}
-                <RatingStars
-                  value={shop.rating}
-                  count={shop.reviewCount}
-                  label={t("ratingLabel", { rating: shop.rating, count: shop.reviewCount })}
-                  href={shop.meroUrl}
-                  linkLabel={t("reviewsLinkLabel", {
-                    rating: shop.rating,
-                    count: shop.reviewCount,
-                  })}
-                />
-              </div>
+              {shop.reviewsVerifiedOn !== null && (
+                <div className="mt-6">
+                  {/* The rating links to MERO, where the full reviews live. */}
+                  <RatingStars
+                    value={shop.rating}
+                    count={shop.reviewCount}
+                    label={t("ratingLabel", { rating: shop.rating, count: shop.reviewCount })}
+                    href={shop.meroUrl}
+                    linkLabel={t("reviewsLinkLabel", {
+                      rating: shop.rating,
+                      count: shop.reviewCount,
+                    })}
+                  />
+                </div>
+              )}
               <p className="mt-6 max-w-[60ch] text-body-lg text-ink-secondary">
                 {shop.address.street}, {shop.address.locality} · {shop.landmark[locale]}
               </p>
@@ -217,7 +221,7 @@ export default async function LocationPage({
           <RazorWipe>
             <SectionHeading title={t("otherLocations")} />
           </RazorWipe>
-          <Reveal staggerChildren className="mt-16 grid gap-6 md:grid-cols-2">
+          <Reveal staggerChildren className="mt-16 grid gap-6 md:grid-cols-2 lg:grid-cols-3">
             {others.map((l) => (
               <LocationCard key={l.slug} location={l} locale={locale} />
             ))}

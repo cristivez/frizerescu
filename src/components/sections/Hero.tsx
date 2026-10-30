@@ -29,7 +29,7 @@ export function Hero() {
 
         <div className="mt-2">
           {/* Smooth-scrolls to the location cards (owner decision, matching the
-              old site): with three shops, a homepage CTA that silently books
+              old site): with several shops, a homepage CTA that silently books
               one of them sends Mega Mall customers 23km to Pipera. Each card
               carries its own correct booking button. */}
           <SectionLink

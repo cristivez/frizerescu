@@ -60,9 +60,9 @@ describe("hairSalonSchema", () => {
 });
 
 describe("organizationSchema", () => {
-  it("links all three shops as subOrganization", () => {
+  it("links all four shops as subOrganization", () => {
     const org = organizationSchema("ro") as Record<string, any>;
-    expect(org.subOrganization).toHaveLength(3);
+    expect(org.subOrganization).toHaveLength(4);
   });
 
   it.each(["ro", "en"] as const)(

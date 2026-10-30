@@ -43,7 +43,7 @@ export function LocationCard({ location, locale }: { location: Location; locale:
             // for screen readers, a minor, accepted redundancy for the SEO gain.
             alt={location.name}
             fill
-            sizes="(min-width: 1024px) 420px, (min-width: 768px) 50vw, 100vw"
+            sizes="(min-width: 1280px) 420px, (min-width: 768px) 50vw, 100vw"
             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
           />
         </div>
@@ -73,13 +73,15 @@ export function LocationCard({ location, locale }: { location: Location; locale:
             className="mt-1 shrink-0 text-ink-secondary transition-all duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 group-hover:text-accent"
           />
         </h3>
-        <div className="mt-3">
-          <RatingStars
-            value={location.rating}
-            count={location.reviewCount}
-            label={t("ratingLabel", { rating: location.rating, count: location.reviewCount })}
-          />
-        </div>
+        {location.reviewsVerifiedOn !== null && (
+          <div className="mt-3">
+            <RatingStars
+              value={location.rating}
+              count={location.reviewCount}
+              label={t("ratingLabel", { rating: location.rating, count: location.reviewCount })}
+            />
+          </div>
+        )}
       </header>
 
       <div className="mt-6 space-y-2 text-sm text-ink-secondary">

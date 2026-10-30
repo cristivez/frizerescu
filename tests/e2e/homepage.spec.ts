@@ -15,18 +15,18 @@ test("heading levels never skip a rank", async ({ page }) => {
   }
 });
 
-test("emits Organization JSON-LD naming all three shops", async ({ page }) => {
+test("emits Organization JSON-LD naming all four shops", async ({ page }) => {
   await page.goto("/");
   const blocks = await page
     .locator('script[type="application/ld+json"]')
     .allTextContents();
   const org = blocks.map((b) => JSON.parse(b)).find((o) => o["@type"] === "Organization");
-  expect(org.subOrganization).toHaveLength(3);
+  expect(org.subOrganization).toHaveLength(4);
 });
 
 test("links to each location page", async ({ page }) => {
   await page.goto("/");
-  for (const slug of ["pipera", "kaufland-pipera", "kaufland-mega-mall"]) {
+  for (const slug of ["pipera", "kaufland-pipera", "kaufland-mega-mall", "kaufland-otopeni"]) {
     await expect(page.locator(`a[href="/${slug}"]`).first()).toBeVisible();
   }
 });

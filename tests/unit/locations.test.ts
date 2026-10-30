@@ -19,9 +19,10 @@ function collectFiles(dir: string): string[] {
 }
 
 describe("locations data", () => {
-  it("has exactly the three shops", () => {
+  it("has exactly the four shops", () => {
     expect(locations.map((l) => l.slug).sort()).toEqual([
       "kaufland-mega-mall",
+      "kaufland-otopeni",
       "kaufland-pipera",
       "pipera",
     ]);
@@ -52,7 +53,10 @@ describe("locations data", () => {
       resolve(projectRoot, "src", "components", "ui", "logo-path.ts"),
       resolve(projectRoot, "src", "components", "ui", "Logo.tsx"),
     ]);
-    const forbidden = locations.map((l) => String(l.reviewCount));
+    // Verified shops only: a new shop's placeholder 0 is not a published count.
+    const forbidden = locations
+      .filter((l) => l.reviewsVerifiedOn !== null)
+      .map((l) => String(l.reviewCount));
 
     const files = [
       ...collectFiles(resolve(projectRoot, "src")),
@@ -103,8 +107,8 @@ describe("locations data", () => {
     const verified = locations.filter((l) => l.reviewsVerifiedOn !== null);
     const { reviews, locations: n } = verifiedTotals();
     expect(reviews).toBe(verified.reduce((s, l) => s + l.reviewCount, 0));
-    // All three shops still exist even if one count is unverified.
-    expect(n).toBe(3);
+    // Every shop still counts as a location even if its reviews are unverified.
+    expect(n).toBe(4);
   });
 
   it("computes a review-weighted average rating, not a naive mean", () => {
@@ -151,6 +155,20 @@ describe("locations data", () => {
     for (const l of locations) expect(l.phone).toMatch(/^\+40\d{9}$/);
   });
 
+  it("publishes no rating for a shop whose reviews are unverified", async () => {
+    const { hairSalonSchema } = await import("@/lib/seo/schema");
+    const unverified = { ...locations[0], reviewsVerifiedOn: null };
+    expect(hairSalonSchema(unverified, "ro")).not.toHaveProperty("aggregateRating");
+  });
+
+  it("does not claim another business's Google listing in the schema", async () => {
+    const { hairSalonSchema } = await import("@/lib/seo/schema");
+    const otopeni = locations.find((l) => l.slug === "kaufland-otopeni")!;
+    const schema = hairSalonSchema(otopeni, "ro");
+    expect(schema.sameAs.every((url) => typeof url === "string")).toBe(true);
+    expect(schema.sameAs.some((url) => url.includes("share.google"))).toBe(false);
+  });
+
   it("points every booking link at the right MERO page", () => {
     expect(locations.find((l) => l.slug === "pipera")!.meroUrl).toBe(
       "https://mero.ro/p/frizerescu",
@@ -160,6 +178,9 @@ describe("locations data", () => {
     );
     expect(locations.find((l) => l.slug === "kaufland-mega-mall")!.meroUrl).toBe(
       "https://mero.ro/p/frizerescu-kaufland-mega-mall",
+    );
+    expect(locations.find((l) => l.slug === "kaufland-otopeni")!.meroUrl).toBe(
+      "https://mero.ro/p/frizerescu-kaufland-otopeni",
     );
   });
 
