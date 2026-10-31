@@ -652,3 +652,12 @@ gh pr create --base main --head redesign --title "feat: coming-soon Kaufland Oto
   queue rather than repointing ACTIVE.md away from unfinished work.
 
 - [ ] **Otopeni follow-ups: confirm Friday hours and shop policies (FOUNDER), add a share-preview photo.** Details in [2026-10-30-otopeni-open-and-local-seo.md](2026-10-30-otopeni-open-and-local-seo.md).
+
+## Harness finding from claude-code-kit (bin/harness-doctor, 2026-11-01)
+
+- [ ] **A ralph loop has been active 28h at iteration 0** <!-- note:stale-ralph-20261101 -->
+  - `.claude/ralph-loop.local.md` reports `iteration 0, max_iterations 100` after 28 hours. Zero
+    iterations that late means it never advanced: either it is wedged or it was abandoned without
+    being cancelled, and either way it is not doing the work it claims to be queued for.
+  - Decide: cancel it (`/cancel-ralph`) or re-activate it deliberately with a fresh condition.
+  - Source: `bin/harness-doctor` run from the kit on 2026-11-01, label `stale-ralph`.
